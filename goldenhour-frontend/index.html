@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldenHour - Patient SOS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER SECTION -->
+    <header class="app-header">
+        <h1>Golden<span>Hour</span></h1>
+        <p>AI-Powered Emergency Coordination</p>
+    </header>
+
+    <!-- MAIN SOS SECTION -->
+    <main class="container">
+        <section class="sos-panel">
+            <h2>Emergency SOS</h2>
+            
+            <!-- CHANGE THIS: Dropdown for emergency type -->
+            <div class="input-group">
+                <label for="emergency-type">Select Emergency Type:</label>
+                <select id="emergency-type" class="form-input">
+                    <option value="cardiac">Cardiac Emergency</option>
+                    <option value="trauma">Trauma / Accident</option>
+                    <option value="stroke">Stroke</option>
+                </select>
+            </div>
+
+            <!-- CHANGE THIS: SOS Button -->
+            <button class="btn-sos" id="send-sos">
+                🚨 SEND SOS & FIND HOSPITAL
+            </button>
+        </section>
+
+        <!-- RECOMMENDATION RESULT SECTION (Initially hidden or shown after SOS) -->
+        <section class="recommendation-panel">
+            <h3>Recommended Hospital</h3>
+            <div class="hospital-card">
+                <div class="card-header">
+                    <h4>City General Hospital</h4>
+                    <span class="eta-badge">ETA: 12 min</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Distance:</strong> 9 km</p>
+                    <p><strong>Readiness:</strong> Cardiologist & CT Scanner Available</p>
+                    <p><strong>Congestion Level:</strong> <span class="status-low">Low (32%)</span></p>
+                </div>
+                <button class="btn-navigate">Navigate & Notify Hospital</button>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
