@@ -1,0 +1,9 @@
+name,latitude,longitude,reason
+A.S.M DENTAL CLINIC,21.2371135,81.5978925,"dental clinic, not a hospital"
+Dispensary,21.2514868,81.6023593,"dispensary, not a hospital"
+Dr Manoj Agrwal,21.2437894,81.6504829,"person's name, not a facility"
+hospital,21.2428040,81.5936750,generic non-name
+hospital pt. rsu,21.2428278,81.5936087,generic name on a university campus
+jain mandir,21.2274864,81.6480755,not a medical facility (place name)
+mandi gate,21.2663177,81.6639038,not a medical facility (place name)
+Shreevedam Dental and Aryuvedic Clinic,21.2345837,81.5954368,"dental clinic, not a hospital"

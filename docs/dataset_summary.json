@@ -1,0 +1,31 @@
+{
+ "collected_with_coordinates_raw": 145,
+ "collected_without_coordinates_(Bhilai_address_only)": 20,
+ "rejected_not_hospitals": 8,
+ "duplicates_merged": 2,
+ "ready_to_import": 135,
+ "import_inserted": 0,
+ "import_updated": 135,
+ "import_protected_manual": 0,
+ "import_skipped_duplicate_of_existing": 0,
+ "missing_coordinates_in_db": 0,
+ "missing_address": 134,
+ "missing_phone": 134,
+ "missing_website": 134,
+ "needs_review": 37,
+ "imported_unverified": 98,
+ "manually_verified": 0,
+ "hospitals_with_verified_facility_info": 0,
+ "hospitals_with_unknown_capabilities": 135,
+ "by_city": {
+  "Bhilai": 1,
+  "Raipur": 134
+ },
+ "sources": [
+  "latlong.net POI listing for Raipur (third-party; underlying origin not stated; NOT confirmed OSM)",
+  "latlong.net place page (Apollo BSR, Bhilai)",
+  "Wikipedia (AIIMS Raipur coords/address/website)",
+  "prognohealth.com blog (AIIMS phone; third-party, unverified)",
+  "Insurer network lists (Bhilai names/addresses only; no coordinates; not imported)"
+ ]
+}

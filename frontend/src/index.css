@@ -1,0 +1,32 @@
+@import '@fontsource-variable/manrope';
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink-900 font-sans antialiased; font-feature-settings: 'ss01', 'cv11'; }
+  :focus-visible { outline: 3px solid #58B99D; outline-offset: 2px; border-radius: 6px; }
+  .on-dark :focus-visible { outline-color: #9AD7C3; }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-ink-800 text-paper hover:bg-ink-700; }
+  .btn-sig { @apply btn bg-sig text-white hover:bg-sig-dark; }
+  .btn-ghost { @apply btn border border-paper-300 bg-white text-ink-800 hover:bg-paper-100; }
+  .btn-ghost-dark { @apply btn border border-white/25 text-paper hover:bg-white/10; }
+  .field { @apply min-h-[44px] w-full rounded-lg border border-paper-300 bg-white px-3 text-[15px] placeholder:text-ink-600/50; }
+  .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.14em] text-ink-600; }
+  .panel { @apply rounded-xl border border-paper-300 bg-white; }
+}
+
+.leaflet-container { font-family: inherit; background: #E3E7DF; }
+.gh-pin { background: none; border: none; }
+.leaflet-control-attribution { font-size: 10px; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #CFD5CA transparent; }

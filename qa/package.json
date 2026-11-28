@@ -1,0 +1,2 @@
+{ "name": "goldenhour-e2e", "private": true, "type": "module", "scripts": { "e2e": "node e2e.mjs" },
+  "dependencies": { "@sparticuz/chromium": "^143.0.0", "puppeteer-core": "^24.0.0" } }

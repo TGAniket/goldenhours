@@ -1,0 +1,198 @@
+{
+ "generated_at": "2026-11-28T02:07:46.518049+00:00",
+ "hospitals_in_database": 135,
+ "hospitals_with_capability_evidence": 4,
+ "capability_rows": 28,
+ "capability_rows_present": 28,
+ "capability_rows_missing": 0,
+ "capability_rows_manually_verified": 0,
+ "hospitals_all_capabilities_unknown": 131,
+ "hospitals_with_address": 4,
+ "hospitals_with_phone": 3,
+ "hospitals_with_website": 4,
+ "by_verification_status": {
+  "needs_review": 37,
+  "imported_unverified": 98
+ },
+ "evidenced_hospitals": {
+  "All India Institute of Medical Sciences (AIIMS), Raipur": [
+   "blood_bank",
+   "ct_scan",
+   "emergency_24x7",
+   "icu_bed",
+   "operating_theatre",
+   "trauma_unit"
+  ],
+  "Dr. B.R. Ambedkar Memorial Hospital": [
+   "blood_bank",
+   "cath_lab",
+   "ct_scan",
+   "emergency_24x7",
+   "icu_bed",
+   "nicu",
+   "operating_theatre",
+   "trauma_unit"
+  ],
+  "Narayana Hrudayalaya Mmi Hospital (Managed By Narayana Hrudayalaya Pvt Ltd - Bangalore) - Raipur": [
+   "cath_lab",
+   "ct_scan",
+   "emergency_24x7",
+   "icu_bed"
+  ],
+  "Ramkrishna Care Hospital": [
+   "blood_bank",
+   "cath_lab",
+   "ct_scan",
+   "emergency_24x7",
+   "icu_bed",
+   "neurologist",
+   "nicu",
+   "operating_theatre",
+   "oxygen",
+   "ventilator"
+  ]
+ },
+ "categories_with_eligible": [
+  "heart_attack",
+  "stroke",
+  "severe_accident",
+  "breathing_difficulty",
+  "severe_bleeding",
+  "burns",
+  "pregnancy_emergency",
+  "other"
+ ],
+ "categories_without_eligible": [],
+ "matching_at_raipur_centre": {
+  "heart_attack": {
+   "label": "Heart Attack",
+   "required": [
+    "emergency_24x7",
+    "icu_bed"
+   ],
+   "eligible_count": 4,
+   "candidate_count": 134,
+   "search_radius_km": 25.0,
+   "eligible": [
+    "Dr. B.R. Ambedkar Memorial Hospital",
+    "Ramkrishna Care Hospital",
+    "Narayana Hrudayalaya Mmi Hospital (Managed By Narayana Hrudayalaya Pvt Ltd - Bangalore) - Raipur",
+    "All India Institute of Medical Sciences (AIIMS), Raipur"
+   ],
+   "fallback_shown": []
+  },
+  "stroke": {
+   "label": "Stroke",
+   "required": [
+    "emergency_24x7",
+    "ct_scan",
+    "icu_bed"
+   ],
+   "eligible_count": 4,
+   "candidate_count": 134,
+   "search_radius_km": 25.0,
+   "eligible": [
+    "Dr. B.R. Ambedkar Memorial Hospital",
+    "Ramkrishna Care Hospital",
+    "Narayana Hrudayalaya Mmi Hospital (Managed By Narayana Hrudayalaya Pvt Ltd - Bangalore) - Raipur",
+    "All India Institute of Medical Sciences (AIIMS), Raipur"
+   ],
+   "fallback_shown": []
+  },
+  "severe_accident": {
+   "label": "Severe Accident",
+   "required": [
+    "emergency_24x7",
+    "operating_theatre"
+   ],
+   "eligible_count": 3,
+   "candidate_count": 134,
+   "search_radius_km": 25.0,
+   "eligible": [
+    "Dr. B.R. Ambedkar Memorial Hospital",
+    "Ramkrishna Care Hospital",
+    "All India Institute of Medical Sciences (AIIMS), Raipur"
+   ],
+   "fallback_shown": []
+  },
+  "breathing_difficulty": {
+   "label": "Breathing Difficulty",
+   "required": [
+    "emergency_24x7",
+    "oxygen"
+   ],
+   "eligible_count": 1,
+   "candidate_count": 135,
+   "search_radius_km": 60.0,
+   "eligible": [
+    "Ramkrishna Care Hospital"
+   ],
+   "fallback_shown": []
+  },
+  "severe_bleeding": {
+   "label": "Severe Bleeding",
+   "required": [
+    "emergency_24x7",
+    "operating_theatre",
+    "blood_bank"
+   ],
+   "eligible_count": 3,
+   "candidate_count": 134,
+   "search_radius_km": 25.0,
+   "eligible": [
+    "Dr. B.R. Ambedkar Memorial Hospital",
+    "All India Institute of Medical Sciences (AIIMS), Raipur",
+    "Ramkrishna Care Hospital"
+   ],
+   "fallback_shown": []
+  },
+  "burns": {
+   "label": "Burns",
+   "required": [
+    "emergency_24x7"
+   ],
+   "eligible_count": 4,
+   "candidate_count": 134,
+   "search_radius_km": 25.0,
+   "eligible": [
+    "Dr. B.R. Ambedkar Memorial Hospital",
+    "Ramkrishna Care Hospital",
+    "Narayana Hrudayalaya Mmi Hospital (Managed By Narayana Hrudayalaya Pvt Ltd - Bangalore) - Raipur",
+    "All India Institute of Medical Sciences (AIIMS), Raipur"
+   ],
+   "fallback_shown": []
+  },
+  "pregnancy_emergency": {
+   "label": "Pregnancy Emergency",
+   "required": [
+    "emergency_24x7",
+    "operating_theatre"
+   ],
+   "eligible_count": 3,
+   "candidate_count": 134,
+   "search_radius_km": 25.0,
+   "eligible": [
+    "Dr. B.R. Ambedkar Memorial Hospital",
+    "Ramkrishna Care Hospital",
+    "All India Institute of Medical Sciences (AIIMS), Raipur"
+   ],
+   "fallback_shown": []
+  },
+  "other": {
+   "label": "Other Emergency",
+   "required": [
+    "emergency_24x7"
+   ],
+   "eligible_count": 4,
+   "candidate_count": 134,
+   "search_radius_km": 25.0,
+   "eligible": [
+    "Dr. B.R. Ambedkar Memorial Hospital",
+    "Ramkrishna Care Hospital",
+    "Narayana Hrudayalaya Mmi Hospital (Managed By Narayana Hrudayalaya Pvt Ltd - Bangalore) - Raipur",
+    "All India Institute of Medical Sciences (AIIMS), Raipur"
+   ],
+   "fallback_shown": []
+  }
+ }
+}
