@@ -1,48 +1,398 @@
+<div align="center">
 
-## Phase 2: matching, routing, journeys
-Re-run `alembic upgrade head` and `python -m scripts.seed` (seed updates category rules in place).
-Env: `OSRM_BASE_URL` (default public demo server https://router.project-osrm.org), `OSRM_TIMEOUT_S`, `ROUTE_CACHE_TTL_S`, `RESOURCE_STALE_MINUTES`.
+# 🚑 GoldenHour
 
-Flow: `POST /matching/recommendations` -> `POST /journeys` (with `recommendation_id`, optional `Idempotency-Key`) -> staff respond via `/hospital/requests/...` -> patient `GET /journeys/{id}`, `/journeys/{id}/route`.
-Other: `/journeys/active`, `/journeys/{id}/depart|cancel|change-destination|location-consent|location`, `/routes/preview`.
+### The right hospital. The right resources. Not a second wasted.
 
-Eligibility = every required capability explicitly `present` (hard filter). Unknown/absent = not confirmed. Scores (0-100, normalised) only order eligible hospitals:
-travel time 40 (0 pts at 60 min), required completeness 25, preferred 15, verification 10, resource availability 10 (simulated x0.5, stale x0.3). Weights: `services/ranking.py::ScoringConfig`.
-Travel times are static-network estimates (no live traffic/ambulance priority); fallback = straight line x1.35 at 35 km/h, labelled `fallback_estimate`.
+**An emergency hospital discovery and coordination platform built to help people find hospitals suited to their emergency, with location-aware recommendations, route visualization, and journey coordination.**
 
-## Phase 3: real-sourced dataset
+<br/>
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![License](https://img.shields.io/badge/Status-Development-orange)
+
+<br/>
+
+[Overview](#-overview) •
+[Features](#-features) •
+[Architecture](#-architecture) •
+[Tech Stack](#-tech-stack) •
+[Installation](#-getting-started) •
+[Limitations](#-limitations)
+
+</div>
+
+---
+
+## 🩺 Overview
+
+During a medical emergency, finding a nearby hospital isn't always enough. The right hospital may depend on the type of emergency, available medical capabilities, geographical proximity, and the ability to reach the facility.
+
+**GoldenHour** is an emergency-focused hospital discovery and coordination platform that aims to bridge the gap between emergency requirements and hospital suitability.
+
+Instead of treating every hospital as an equally relevant option, GoldenHour uses an emergency-aware matching workflow to evaluate hospitals based on relevant capabilities and geographic factors, helping users make more informed decisions during critical situations.
+
+---
+
+## ✨ Features
+
+### 🏥 Emergency-Aware Hospital Matching
+- Emergency-specific hospital recommendations.
+- Hospital capability and suitability assessment.
+- Location-aware hospital ranking.
+- Explainable recommendation results.
+
+### 📍 Location-Based Discovery
+- Browser-based location acquisition with user consent.
+- Geographical hospital discovery.
+- Interactive hospital map.
+- Route visualization.
+
+### 🚗 Journey Management
+- Create and manage emergency journeys.
+- Access journey details and route information.
+- Update journey status.
+- Change destination or cancel a journey.
+- Consent-based location sharing.
+
+### 🏨 Hospital Coordination
+- Dedicated hospital staff dashboard.
+- Hospital-scoped access control.
+- Journey coordination workflows.
+- Real-time communication support.
+
+### 🔐 Security
+- JWT-based authentication.
+- Argon2 password hashing.
+- Role-based access control.
+- Hospital-scoped authorization.
+
+---
+
+## ⚙️ How It Works
+
+GoldenHour follows an emergency-oriented workflow to help users discover and navigate toward relevant healthcare facilities.
+
+```mermaid
+flowchart TD
+    A["🚨 Select Emergency"] --> B["📍 Obtain Location"]
+    B --> C["🧠 Generate Emergency Profile"]
+    C --> D["🏥 Discover Hospitals"]
+    D --> E["⚕️ Assess Capabilities"]
+    E --> F["📊 Rank Candidates"]
+    F --> G["📋 Recommendations"]
+    G --> H["🗺️ Route Visualization"]
+    H --> I["🚗 Journey Management"]
+    I --> J["🤝 Hospital Coordination"]
 ```
-python -m scripts.import_dataset                 # build + import data/raw -> DB (idempotent); writes data/processed/*
-python -m scripts.apply_capability_evidence      # apply EVIDENCED capabilities from data/capability_evidence.csv
+
+### The Matching Pipeline
+
+| Stage | Description |
+|---|---|
+| Emergency Profiling | Identifies the user's selected emergency category and relevant requirements. |
+| Geographic Discovery | Identifies hospitals within the relevant geographic search area. |
+| Capability Assessment | Evaluates candidate hospitals against emergency-specific requirements. |
+| Ranking | Prioritizes candidates using suitability and location-related factors. |
+| Recommendation | Presents relevant hospital options with supporting information. |
+| Routing | Displays route information to help users navigate toward a selected hospital. |
+| Coordination | Supports journey-related coordination workflows. |
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+
+    U["👤 User"] --> FE["React Frontend"]
+
+    FE --> API["FastAPI Backend"]
+
+    API --> MATCH["Emergency Matching Engine"]
+    API --> AUTH["Authentication & RBAC"]
+    API --> JOURNEY["Journey Management"]
+    API --> WS["WebSocket Communication"]
+
+    MATCH --> DB[("PostgreSQL")]
+    JOURNEY --> DB
+
+    API --> ROUTE["Routing Integration"]
+
+    ROUTE --> OSRM["OSRM"]
+
+    FE --> MAP["OpenStreetMap"]
 ```
-See `docs/DATASET.md` for sources, counts, gaps and limitations. Imported hospitals have **all capabilities unknown**.
-Docker: `docker compose up --build` (compose `api` service is untested in the build sandbox).
-Tests: `cd backend && python -m pytest -q` (61 tests; uses SQLite, fake OSRM via httpx.MockTransport).
 
-## Phase 4: targeted enrichment
+### System Components
+
+- **Frontend:** Interactive user experience, hospital discovery, maps, and journey management.
+- **Backend:** API layer, application logic, authentication, and coordination workflows.
+- **Matching Engine:** Emergency-specific hospital suitability and recommendation logic.
+- **Database:** Persistence of application data.
+- **Routing Integration:** Route estimation and visualization support.
+- **Real-Time Layer:** WebSocket-based communication for supported workflows.
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+| Technology | Role |
+|---|---|
+| React | Component-based UI |
+| TypeScript | Type safety |
+| Vite | Build tooling |
+| Tailwind CSS | Styling |
+| React Router | Routing |
+| TanStack Query | Server state management |
+| React Leaflet | Interactive maps |
+| Leaflet | Map visualization |
+| Framer Motion | Animations |
+| Lucide React | Icons |
+
+### Backend
+
+| Technology | Role |
+|---|---|
+| Python | Backend language |
+| FastAPI | API framework |
+| Pydantic | Validation and schemas |
+| SQLAlchemy | ORM |
+| Alembic | Database migrations |
+| HTTPX | HTTP client |
+| PyJWT | JWT authentication |
+| Argon2 | Password hashing |
+
+### Infrastructure & Integrations
+
+| Technology | Role |
+|---|---|
+| PostgreSQL | Database |
+| OpenStreetMap | Map data |
+| OSRM | Route estimation |
+| WebSockets | Real-time communication |
+| Browser Geolocation API | Location acquisition |
+
+---
+
+## 📂 Project Structure
+
+```text
+goldenhours/
+│
+├── backend/
+│   ├── app/
+│   ├── migrations/
+│   ├── scripts/
+│   └── tests/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── docs/
+├── qa/
+│
+├── docker-compose.yml
+└── README.md
 ```
-python -m scripts.import_dataset                  # hospitals + enrichment (idempotent)
-python -m scripts.apply_capability_evidence       # data/capability_evidence.csv (28 evidenced rows for 4 hospitals)
-python -m scripts.export_dataset                  # DB -> data/processed/hospitals_export.{csv,json}, dataset_summary.json
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Python 3.10+
+- Node.js
+- npm
+- Git
+- PostgreSQL, if required by your configuration
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/TGAniket/goldenhours.git
+cd goldenhours
 ```
-See `docs/ENRICHMENT_REPORT.md`, `docs/DATASET.md`, `docs/TEST_REPORT.md`. All evidenced capabilities are documentary and NOT manually verified.
 
+### 2️⃣ Backend Setup
 
-## Phase 5: integrated frontend (this release)
-Layout: `backend/` (FastAPI) · `frontend/` (React app, see `frontend/README.md`) · `qa/` (browser E2E) · `docs/`.
+Navigate to the backend:
 
-Run locally (two terminals):
+```bash
+cd backend
 ```
-cd backend && pip install -r requirements.txt
-export DATABASE_URL=sqlite:///./dev.db CORS_ORIGINS=http://localhost:5173      # or Postgres via docker compose
-alembic upgrade head && python -m scripts.seed && python -m scripts.import_dataset \
-  && python -m scripts.apply_capability_evidence && python -m scripts.seed_demo_staff
-uvicorn app.main:app --port 8000
 
-cd frontend && cp .env.example .env.local && npm install && npm run dev        # http://localhost:5173
+Create a virtual environment:
+
+```bash
+python -m venv venv
 ```
-Demo hospital-staff logins (created by `seed_demo_staff`, password `staff12345` unless `DEMO_STAFF_PASSWORD` is set; **demo only**):
-`staff.ambedkar@`, `staff.care@`, `staff.aiims@`, `staff.narayana@` `goldenhour.demo`. Admin: `admin@goldenhour.demo` / `admin12345` (change via `ADMIN_*` env before seeding anywhere shared).
 
-Backend additions in Phase 5 (additive, tested in `tests/test_staff_dashboard_endpoints.py`): `GET /hospital/me`, `GET /hospital/requests/{id}/journey`.
-Environment: backend `.env.example`; frontend `VITE_API_BASE_URL`. See `docs/PHASE5_FRONTEND.md` for status, tests and limitations.
+Activate it on Windows:
+
+```powershell
+.\venv\Scripts\Activate
+```
+
+Activate it on macOS/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create your environment configuration:
+
+**Windows:**
+
+```powershell
+copy .env.example .env
+```
+
+**macOS/Linux:**
+
+```bash
+cp .env.example .env
+```
+
+Configure the environment variables for your local setup.
+
+Run the database migrations, if configured:
+
+```bash
+alembic upgrade head
+```
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+### 3️⃣ Frontend Setup
+
+Open a new terminal:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create your frontend environment file:
+
+**Windows:**
+
+```powershell
+copy .env.example .env.local
+```
+
+**macOS/Linux:**
+
+```bash
+cp .env.example .env.local
+```
+
+Configure the API URL according to your backend.
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+---
+
+## 🔌 Core Functional Modules
+
+| Module | Functionality |
+|---|---|
+| Hospital Matching | Emergency-aware hospital recommendations |
+| Hospital Discovery | Geographic hospital search |
+| Route Preview | Route information and visualization |
+| Journey Management | Journey creation and management |
+| Location Sharing | Consent-based location updates |
+| Authentication | Secure user authentication |
+| Hospital Dashboard | Hospital-side coordination |
+| Real-Time Communication | WebSocket-based communication where supported |
+
+---
+
+## 🔒 Safety & Limitations
+
+GoldenHour is a hospital discovery and coordination platform under development.
+
+- Hospital capability data may not always be independently verified.
+- Hospital recommendations do not guarantee admission.
+- Real-time bed, doctor, specialist, or resource availability may not be available.
+- Route estimates may not account for real-time traffic, road closures, or emergency conditions.
+- GoldenHour is not an ambulance dispatch service.
+- GoldenHour does not diagnose medical conditions.
+- Users should contact local emergency services during emergencies.
+
+**GoldenHour is not a substitute for emergency services, professional medical advice, or direct communication with healthcare providers.**
+
+---
+
+## 🔮 Future Scope
+
+- Verified real-time hospital resource availability.
+- Emergency service and ambulance integrations.
+- Real-time hospital capacity information.
+- Live traffic-aware routing.
+- Improved emergency-specific matching algorithms.
+- Multilingual support.
+- Expanded geographical coverage.
+- Enhanced hospital coordination.
+- Healthcare ecosystem integrations.
+
+---
+
+## 🤝 Contributing
+
+Contributions, feedback, bug reports, and ideas are welcome.
+
+1. Fork the repository.
+2. Create a new branch.
+3. Implement your changes.
+4. Commit your changes.
+5. Open a Pull Request.
+
+---
+
+## 📄 License
+
+Refer to the repository's license file for licensing information.
+
+---
+
+<div align="center">
+
+### 🚑 GoldenHour
+
+**The right hospital. The right resources. Not a second wasted.**
+
+Built with the vision of making emergency hospital discovery more informed, accessible, and coordinated.
+
+</div>
